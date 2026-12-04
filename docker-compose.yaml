@@ -1,0 +1,18 @@
+services:
+  thozho-web:
+    build:
+      context: https://github.com/koil1693/thozhotech_web.git#main
+      dockerfile: Dockerfile
+    image: thozho-web:latest
+    container_name: thozho-web
+    restart: unless-stopped
+    ports:
+      # Protected by Hostinger VPS firewall (only 22/80/443/5000 open externally);
+      # reachable from Nginx Proxy Manager via Docker bridge gateway (172.17.0.1:3095).
+      - "3095:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
