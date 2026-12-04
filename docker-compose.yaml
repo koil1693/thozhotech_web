@@ -1,18 +1,45 @@
 services:
+  thozho-builder:
+    image: node:22-alpine
+    container_name: thozho-builder
+    restart: "no"
+    volumes:
+      - thozho_site:/srv/thozho
+    command:
+      - sh
+      - -ec
+      - |
+        rm -rf /tmp/src && mkdir -p /tmp/src
+        wget -qO- https://github.com/koil1693/thozhotech_web/archive/refs/heads/main.tar.gz | tar -xz -C /tmp/src --strip-components=1
+        cd /tmp/src
+        npm ci --ignore-scripts
+        npm run typecheck
+        npm run build
+        rm -rf /srv/thozho/html
+        mkdir -p /srv/thozho/html
+        cp -r dist/. /srv/thozho/html/
+        cp deploy/security-headers.conf /srv/thozho/security-headers.conf
+        cp deploy/nginx-full.conf /srv/thozho/nginx.conf
+
   thozho-web:
-    build:
-      context: https://github.com/koil1693/thozhotech_web.git#main
-      dockerfile: Dockerfile
-    image: thozho-web:latest
+    image: nginxinc/nginx-unprivileged:1.27-alpine
     container_name: thozho-web
     restart: unless-stopped
+    depends_on:
+      thozho-builder:
+        condition: service_completed_successfully
     ports:
-      # Protected by Hostinger VPS firewall (only 22/80/443/5000 open externally);
-      # reachable from Nginx Proxy Manager via Docker bridge gateway (172.17.0.1:3095).
       - "3095:8080"
+    volumes:
+      - thozho_site:/srv/thozho:ro
+    command: ["nginx", "-c", "/srv/thozho/nginx.conf", "-g", "daemon off;"]
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/"]
       interval: 30s
       timeout: 5s
       retries: 3
       start_period: 10s
+
+volumes:
+  thozho_site:
+    name: thozho_site
