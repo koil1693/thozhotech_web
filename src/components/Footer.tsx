@@ -22,38 +22,38 @@ export function Footer() {
             </p>
             <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-sky-200 bg-sky-50 px-3.5 py-1 text-xs font-semibold text-[#004A8F]">
               <ShieldCheck className="h-3.5 w-3.5 text-orange-500" />
-              Audit-Ready Engineering · Web, Mobile & Cloud
+              {COMPANY_INFO.brandTagline} · Technology with a Human Touch
             </div>
           </div>
 
           <div className="md:col-span-3">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-              Company
+              Explore
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
-              <li>
-                <Link to="/solutions" className="transition-colors hover:text-[#004A8F]">
-                  Solutions & Services
-                </Link>
-              </li>
-              <li>
-                <Link to="/industries" className="transition-colors hover:text-[#004A8F]">
-                  Industries Served
-                </Link>
-              </li>
-              <li>
-                <Link to="/engineering" className="transition-colors hover:text-[#004A8F]">
-                  Engineering Standards
-                </Link>
-              </li>
               <li>
                 <Link to="/about" className="transition-colors hover:text-[#004A8F]">
                   About Us
                 </Link>
               </li>
               <li>
+                <Link to="/solutions" className="transition-colors hover:text-[#004A8F]">
+                  Our Services
+                </Link>
+              </li>
+              <li>
+                <Link to="/industries" className="transition-colors hover:text-[#004A8F]">
+                  Industries We Serve
+                </Link>
+              </li>
+              <li>
+                <Link to="/engineering" className="transition-colors hover:text-[#004A8F]">
+                  Strategic Approach
+                </Link>
+              </li>
+              <li>
                 <Link to="/contact" className="transition-colors hover:text-[#004A8F]">
-                  Contact
+                  Contact Us
                 </Link>
               </li>
             </ul>
@@ -61,9 +61,19 @@ export function Footer() {
 
           <div className="md:col-span-4">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-              Get in Touch
+              Contact Us
             </h3>
             <ul className="mt-4 space-y-3 text-sm text-slate-600">
+              <li className="flex items-start gap-2.5">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-orange-500" />
+                <div>
+                  {COMPANY_INFO.addressLines.map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
+                </div>
+              </li>
               <li className="flex items-start gap-2.5">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-sky-600" />
                 <a
@@ -72,10 +82,6 @@ export function Footer() {
                 >
                   {COMPANY_INFO.email}
                 </a>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-orange-500" />
-                <span>{COMPANY_INFO.location}</span>
               </li>
             </ul>
           </div>
@@ -86,7 +92,7 @@ export function Footer() {
             © {year} {COMPANY_INFO.name} ({COMPANY_INFO.domain}). All rights reserved.
           </p>
           <p className="font-mono text-slate-500">
-            Secure · Auditable · Built for Production
+            {COMPANY_INFO.brandTagline} · Built with Trust &amp; Integrity
           </p>
         </div>
       </div>

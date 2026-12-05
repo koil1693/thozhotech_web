@@ -1,6 +1,6 @@
-# THOZHO Technologies (`thozho.tech`)
+# Thozho Technologies (`thozho.tech`)
 
-Official website for **THOZHO Technologies — Your Digital Companion**, built with React 19, TypeScript, Vite, and Tailwind CSS.
+Official website for **Thozho Technologies — Your Digital Companion**, built with React 19, TypeScript, Vite, and Tailwind CSS.
 
 ## Local Development
 
@@ -15,12 +15,17 @@ npm run dev
 npm run typecheck
 npm run build
 npm run test:security
-npm audit --audit-level=moderate
 ```
+
+## Live Chat (tawk.to) Configuration
+
+Set these environment variables (or configure them in your Docker Compose environment on the VPS) to enable the live chat widget:
+
+- `VITE_TAWK_PROPERTY_ID`
+- `VITE_TAWK_WIDGET_ID`
 
 ## Security & Deployment Notes
 
-- **Zero third-party runtime assets:** Fonts (`@fontsource/*`) and icons (`lucide-react`) are self-hosted inside the bundle.
+- **Zero third-party font CDNs:** Fonts (`@fontsource/*`) and icons (`lucide-react`) are self-hosted inside the bundle.
 - **No production source maps:** `build.sourcemap` is disabled in `vite.config.ts`.
-- **Nginx hardening:** Copy `deploy/security-headers.conf` to `/etc/nginx/snippets/thozho-security-headers.conf` and `deploy/tls-headers.conf` to `/etc/nginx/snippets/thozho-tls-headers.conf`, then configure `nginx.conf.example` with your TLS certificates.
-- **Containerized deployment:** `Dockerfile` builds the static bundle and serves it via non-root `nginxinc/nginx-unprivileged` on port `8080`.
+- **Hardened Nginx & CSP:** Configured in `deploy/security-headers.conf` and `deploy/nginx-full.conf`, allowing Google Maps embeds (`frame-src`) and `tawk.to` widgets while blocking `object-src` and `frame-ancestors`.

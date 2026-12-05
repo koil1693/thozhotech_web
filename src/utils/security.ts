@@ -1,24 +1,30 @@
 export const FIELD_LIMITS = {
   name: 100,
   email: 254,
+  phone: 25,
   organization: 150,
   message: 2000,
 } as const;
 
 export const PROJECT_TYPES = [
-  'Custom Enterprise Applications',
-  'Fintech & Compliance Engineering',
-  'Institutional & Legacy Modernization',
-  'Web, Mobile & Offline-First Apps',
-  'Cloud Architecture, Observability & AI',
+  'Software Development',
+  'Web Development',
+  'Mobile Application Development',
+  'Educational Technology Solutions',
+  'Digital Transformation Consulting',
+  'Cloud & Infrastructure Services',
+  'Data Analytics & Intelligence',
+  'Cybersecurity Solutions',
+  'UI/UX Design',
+  'Branding & Digital Presence',
   'General Consultation',
 ] as const;
 
 export const PROJECT_STAGES = [
   'New Platform / Idea',
-  'Modernizing Legacy System / Spreadsheets',
-  'Scaling or Hardening Existing Software',
-  'Ongoing Engineering Support',
+  'Modernizing Existing Systems',
+  'Scaling or Upgrading Infrastructure',
+  'Ongoing Maintenance & Support',
 ] as const;
 
 export type ProjectType = (typeof PROJECT_TYPES)[number];
@@ -27,6 +33,7 @@ export type ProjectStage = (typeof PROJECT_STAGES)[number];
 export interface InquiryInput {
   name: string;
   email: string;
+  phone?: string;
   organization: string;
   projectType: string;
   stage: string;
@@ -37,6 +44,7 @@ export interface InquiryInput {
 export interface SanitizedInquiry {
   name: string;
   email: string;
+  phone: string;
   organization: string;
   projectType: ProjectType;
   stage: ProjectStage;
@@ -46,6 +54,7 @@ export interface SanitizedInquiry {
 export interface ValidationErrors {
   name?: string;
   email?: string;
+  phone?: string;
   organization?: string;
   message?: string;
   form?: string;
@@ -56,6 +65,7 @@ export type ValidationResult =
   | { ok: false; errors: ValidationErrors };
 
 const EMAIL_PATTERN = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$/;
+const PHONE_PATTERN = /^[0-9+\-\s()]{7,25}$/;
 
 /**
  * Removes all ASCII control characters (including CR/LF) and enforces a strict character cap.
@@ -107,6 +117,7 @@ export function validateInquiryPayload(input: InquiryInput): ValidationResult {
 
   const name = sanitizeSingleLine(input.name, FIELD_LIMITS.name);
   const email = sanitizeSingleLine(input.email, FIELD_LIMITS.email);
+  const phone = sanitizeSingleLine(input.phone ?? '', FIELD_LIMITS.phone);
   const organization = sanitizeSingleLine(input.organization, FIELD_LIMITS.organization);
   const message = sanitizeMultiline(input.message, FIELD_LIMITS.message);
   const projectType = resolveAllowlistedValue(input.projectType, PROJECT_TYPES, PROJECT_TYPES[0]);
@@ -119,7 +130,11 @@ export function validateInquiryPayload(input: InquiryInput): ValidationResult {
   }
 
   if (!isValidEmail(email)) {
-    errors.email = 'Please enter a valid work email address.';
+    errors.email = 'Please enter a valid email address.';
+  }
+
+  if (phone.length > 0 && !PHONE_PATTERN.test(phone)) {
+    errors.phone = 'Please enter a valid phone number.';
   }
 
   if (message.length < 10) {
@@ -135,6 +150,7 @@ export function validateInquiryPayload(input: InquiryInput): ValidationResult {
     data: {
       name,
       email,
+      phone,
       organization,
       projectType,
       stage,
@@ -156,7 +172,8 @@ export function buildSafeMailtoUrl(recipient: string, data: SanitizedInquiry): s
   const body = [
     `Name: ${data.name}`,
     `Organization: ${data.organization || 'N/A'}`,
-    `Focus Area: ${data.projectType}`,
+    `Phone: ${data.phone || 'N/A'}`,
+    `Service: ${data.projectType}`,
     `Project Stage: ${data.stage}`,
     `Reply-To: ${data.email}`,
     '',

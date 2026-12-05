@@ -43,15 +43,16 @@ test('resolveAllowlistedValue falls back when query param is untrusted', () => {
     PROJECT_TYPES[0]
   );
   assert.equal(
-    resolveAllowlistedValue('Fintech & Compliance Engineering', PROJECT_TYPES, PROJECT_TYPES[0]),
-    'Fintech & Compliance Engineering'
+    resolveAllowlistedValue('Educational Technology Solutions', PROJECT_TYPES, PROJECT_TYPES[0]),
+    'Educational Technology Solutions'
   );
 });
 
-test('validateInquiryPayload rejects honeypot submissions and invalid fields', () => {
+test('validateInquiryPayload rejects honeypot submissions, invalid phone, and invalid fields', () => {
   const botAttempt = validateInquiryPayload({
     name: 'Bot',
     email: 'bot@example.com',
+    phone: '',
     organization: 'Spam Co',
     projectType: PROJECT_TYPES[0],
     stage: PROJECT_STAGES[0],
@@ -63,6 +64,7 @@ test('validateInquiryPayload rejects honeypot submissions and invalid fields', (
   const invalid = validateInquiryPayload({
     name: 'A',
     email: 'invalid',
+    phone: 'abc<script>',
     organization: '',
     projectType: 'Untrusted',
     stage: 'Untrusted',
@@ -72,6 +74,7 @@ test('validateInquiryPayload rejects honeypot submissions and invalid fields', (
   if (!invalid.ok) {
     assert.ok(invalid.errors.name);
     assert.ok(invalid.errors.email);
+    assert.ok(invalid.errors.phone);
     assert.ok(invalid.errors.message);
   }
 });
@@ -80,15 +83,16 @@ test('buildSafeMailtoUrl produces encoded mailto URI without raw CRLF', () => {
   const result = validateInquiryPayload({
     name: 'Arun\r\nInjected',
     email: 'arun@example.com',
-    organization: 'Acme Corp',
-    projectType: 'Fintech & Compliance Engineering',
+    phone: '+91 98765 43210',
+    organization: 'Acme School',
+    projectType: 'Educational Technology Solutions',
     stage: PROJECT_STAGES[0],
-    message: 'Need an audit-ready ledger platform for our operations team.',
+    message: 'Looking for an LMS and admission management system for our campus.',
   });
   assert.equal(result.ok, true);
   if (result.ok) {
-    const uri = buildSafeMailtoUrl('hello@thozho.tech', result.data);
-    assert.ok(uri.startsWith('mailto:hello@thozho.tech?subject='));
+    const uri = buildSafeMailtoUrl('thozhotech@gmail.com', result.data);
+    assert.ok(uri.startsWith('mailto:thozhotech@gmail.com?subject='));
     assert.equal(uri.includes('\r'), false);
     assert.equal(uri.includes('\n'), false);
   }

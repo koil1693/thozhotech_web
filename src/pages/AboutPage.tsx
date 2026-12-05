@@ -1,108 +1,121 @@
-import { Compass, Cpu, Shield, Users } from 'lucide-react';
+import { CheckCircle2, Eye, HeartHandshake, Sparkles, Target } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { CtaBanner } from '../components/CtaBanner';
-import { COMPANY_INFO } from '../data/siteContent';
-
-const VALUES = [
-  {
-    icon: Shield,
-    title: 'Correctness Before Complexity',
-    description:
-      'Financial balances, user permissions, and institutional records must always be right. We prioritize sound data models and edge-case safety over unnecessary hype.',
-  },
-  {
-    icon: Compass,
-    title: 'Built for Real Operators',
-    description:
-      'Software succeeds when day-to-day teams actually enjoy using it—whether that means bilingual interfaces, clean workflows, or offline-ready mobile screens.',
-  },
-  {
-    icon: Cpu,
-    title: 'Modular, Ownable Systems',
-    description:
-      'We avoid black-box lock-in. Every platform is structured cleanly with documented APIs, versioned schemas, and containerized deployments.',
-  },
-  {
-    icon: Users,
-    title: 'Long-Term Engineering Partnership',
-    description:
-      'We work closely with founders, institutional leaders, and operations teams from initial architecture through launch, iteration, and support.',
-  },
-];
+import { ABOUT_CONTENT, COMPANY_INFO, CORE_VALUES } from '../data/siteContent';
 
 export function AboutPage() {
   return (
     <>
       <PageHeader
-        eyebrow="About THOZHO Technologies"
-        title="Practical software engineering rooted in accountability"
-        description={`${COMPANY_INFO.name} (${COMPANY_INFO.domain}) builds dependable digital systems for organizations moving beyond manual workflows and fragmented legacy tools.`}
+        eyebrow="About Us"
+        title="Thozho Technologies — Your Digital Companion"
+        description={`${COMPANY_INFO.name} builds practical, scalable, and human-centered digital solutions that help people, institutions, and businesses grow with confidence.`}
       />
 
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-6">
+          {/* Who We Are */}
+          <div className="grid gap-10 lg:grid-cols-12">
+            <div className="space-y-4 text-base leading-relaxed text-slate-600 lg:col-span-7">
               <p className="font-mono text-xs font-semibold uppercase tracking-widest text-orange-600">
-                Our Philosophy
+                Who We Are
               </p>
-              <h2 className="mt-2 text-3xl font-bold text-slate-950">
-                Bridging enterprise rigor with modern product agility
+              <h2 className="text-3xl font-bold text-slate-950">
+                Technology that works alongside people, not above them
               </h2>
-              <p className="mt-4 text-base leading-relaxed text-slate-600">
-                Too many organizations are forced to choose between slow, overpriced legacy vendors
-                and fragile custom builds that break under real operational rules.
-              </p>
-              <p className="mt-4 text-base leading-relaxed text-slate-600">
-                At {COMPANY_INFO.name}, we combine disciplined backend engineering—multi-tenant
-                architecture, ledger accounting, Maker-Checker controls, and observability—with
-                fast, accessible web and mobile experiences.
-              </p>
+              {ABOUT_CONTENT.introParagraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
             </div>
 
-            <div className="rounded-2xl border border-sky-100 bg-sky-50/40 p-7 shadow-2xs lg:col-span-6">
-              <h3 className="text-lg font-bold text-slate-950">How We Engage</h3>
-              <ul className="mt-4 space-y-4 text-sm text-slate-600">
-                <li className="border-b border-slate-200/70 pb-4">
-                  <span className="block font-semibold text-slate-900">
-                    End-to-End Product Delivery
-                  </span>
-                  Taking a new platform from domain modeling and UI design through production launch.
-                </li>
-                <li className="border-b border-slate-200/70 pb-4">
-                  <span className="block font-semibold text-slate-900">
-                    Legacy Modernization
-                  </span>
-                  Migrating aging desktop systems, spreadsheets, and manual records into unified web
-                  and mobile ecosystems.
-                </li>
-                <li>
-                  <span className="block font-semibold text-slate-900">
-                    Architecture & Dedicated Engineering
-                  </span>
-                  Strengthening security, auditability, multi-tenancy, and telemetry for growing
-                  software teams.
-                </li>
-              </ul>
+            <div className="space-y-6 lg:col-span-5">
+              <div className="rounded-2xl border border-sky-200/80 bg-gradient-to-br from-sky-50/70 to-white p-7 shadow-2xs">
+                <div className="flex items-center gap-2.5 text-[#004A8F]">
+                  <Eye className="h-5 w-5" />
+                  <h3 className="text-lg font-bold text-slate-950">Our Vision</h3>
+                </div>
+                <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-base">
+                  {ABOUT_CONTENT.vision}
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-amber-200/80 bg-gradient-to-br from-amber-50/70 to-white p-7 shadow-2xs">
+                <div className="flex items-center gap-2.5 text-orange-600">
+                  <Target className="h-5 w-5" />
+                  <h3 className="text-lg font-bold text-slate-950">Our Mission</h3>
+                </div>
+                <ul className="mt-4 space-y-2.5">
+                  {ABOUT_CONTENT.mission.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5 text-sm text-slate-700">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
 
-          <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {VALUES.map((val) => {
-              const Icon = val.icon;
-              return (
+          {/* Core Philosophy */}
+          <div className="mt-16">
+            <div className="flex items-center gap-2.5">
+              <HeartHandshake className="h-5 w-5 text-[#004A8F]" />
+              <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#004A8F]">
+                Our Core Philosophy
+              </p>
+            </div>
+            <div className="mt-6 grid gap-6 md:grid-cols-3">
+              {ABOUT_CONTENT.philosophy.map((item) => (
+                <div
+                  key={item.title}
+                  className="rounded-2xl border border-slate-200 bg-slate-50/50 p-6 shadow-2xs"
+                >
+                  <h3 className="text-lg font-bold text-slate-950">{item.title}</h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
+                    {item.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Core Values */}
+          <div className="mt-16">
+            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-orange-600">
+              Our Core Values
+            </p>
+            <h2 className="mt-2 text-2xl font-bold text-slate-950 sm:text-3xl">
+              Principles that guide every partnership
+            </h2>
+            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {CORE_VALUES.map((val) => (
                 <div
                   key={val.title}
-                  className="rounded-2xl border border-slate-200 bg-slate-50/40 p-6 shadow-2xs"
+                  className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs"
                 >
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-50 text-[#004A8F] ring-1 ring-sky-100">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <h3 className="mt-4 text-base font-bold text-slate-950">{val.title}</h3>
+                  <h3 className="text-base font-bold text-[#004A8F]">{val.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-600">{val.description}</p>
                 </div>
-              );
-            })}
+              ))}
+            </div>
+          </div>
+
+          {/* Our Promise */}
+          <div className="mt-16 rounded-2xl border border-sky-200/80 bg-gradient-to-r from-sky-50 via-white to-amber-50 p-8 shadow-2xs">
+            <div className="flex items-start gap-4">
+              <span className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-[#004A8F] sm:flex">
+                <Sparkles className="h-5 w-5" />
+              </span>
+              <div>
+                <p className="font-mono text-xs font-semibold uppercase tracking-widest text-orange-600">
+                  Our Promise
+                </p>
+                <p className="mt-2 text-lg font-bold text-slate-950">{ABOUT_CONTENT.promise[0]}</p>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+                  {ABOUT_CONTENT.promise[1]}
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>

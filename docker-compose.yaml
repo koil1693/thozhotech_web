@@ -3,6 +3,9 @@ services:
     image: node:22-alpine
     container_name: thozho-builder
     restart: "no"
+    environment:
+      VITE_TAWK_PROPERTY_ID: ${VITE_TAWK_PROPERTY_ID:-}
+      VITE_TAWK_WIDGET_ID: ${VITE_TAWK_WIDGET_ID:-}
     volumes:
       - thozho_site:/srv/thozho
     command:

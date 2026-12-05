@@ -5,10 +5,10 @@ import { COMPANY_INFO } from '../data/siteContent';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Home' },
-  { to: '/solutions', label: 'Solutions' },
+  { to: '/about', label: 'About Us' },
+  { to: '/solutions', label: 'Services' },
   { to: '/industries', label: 'Industries' },
-  { to: '/engineering', label: 'Engineering' },
-  { to: '/about', label: 'About' },
+  { to: '/engineering', label: 'Approach' },
 ];
 
 export function Navbar() {
@@ -53,7 +53,7 @@ export function Navbar() {
             to="/contact"
             className="inline-flex items-center gap-1.5 rounded-lg bg-[#004A8F] px-4 py-2 text-sm font-semibold text-white shadow-xs transition-all hover:bg-[#003b73]"
           >
-            Start a Project
+            Contact Us
             <ArrowUpRight className="h-4 w-4 text-amber-300" />
           </Link>
         </div>
@@ -94,7 +94,7 @@ export function Navbar() {
               onClick={() => setMobileOpen(false)}
               className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#004A8F] px-4 py-2.5 text-sm font-semibold text-white"
             >
-              Start a Project
+              Contact Us
               <ArrowUpRight className="h-4 w-4 text-amber-300" />
             </Link>
           </nav>
