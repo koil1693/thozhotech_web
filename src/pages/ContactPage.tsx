@@ -6,6 +6,7 @@ import {
   Clock,
   Copy,
   ExternalLink,
+  Loader2,
   Mail,
   MapPin,
   MessageCircle,
@@ -27,6 +28,11 @@ import {
   type ValidationErrors,
 } from '../utils/security';
 
+interface SubmittedState {
+  data: SanitizedInquiry;
+  referenceCode: string;
+}
+
 export function ContactPage() {
   const [searchParams] = useSearchParams();
   const initialTopic = resolveAllowlistedValue(
@@ -44,7 +50,8 @@ export function ContactPage() {
   const [message, setMessage] = useState('');
   const [honeypot, setHoneypot] = useState('');
   const [errors, setErrors] = useState<ValidationErrors>({});
-  const [sanitizedSubmission, setSanitizedSubmission] = useState<SanitizedInquiry | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [submittedState, setSubmittedState] = useState<SubmittedState | null>(null);
   const [lastSubmitAt, setLastSubmitAt] = useState<number>(0);
   const [chatNotice, setChatNotice] = useState(false);
   const [copiedField, setCopiedField] = useState<'email' | 'address' | null>(null);
@@ -59,8 +66,9 @@ export function ContactPage() {
     }
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (submitting) return;
 
     const now = Date.now();
     if (now - lastSubmitAt < 2000) {
@@ -85,12 +93,50 @@ export function ContactPage() {
     }
 
     setErrors({});
-    setLastSubmitAt(now);
-    setSanitizedSubmission(result.data);
+    setSubmitting(true);
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...result.data,
+          honeypot,
+        }),
+      });
+
+      const payload = (await response.json().catch(() => ({}))) as {
+        ok?: boolean;
+        error?: string;
+        errors?: ValidationErrors;
+        inquiry?: { referenceCode?: string };
+      };
+
+      if (!response.ok || !payload.ok) {
+        setErrors(
+          payload.errors ?? {
+            form: payload.error || 'Could not submit inquiry right now. Please try again or email us directly.',
+          }
+        );
+        return;
+      }
+
+      setLastSubmitAt(now);
+      setSubmittedState({
+        data: result.data,
+        referenceCode: payload.inquiry?.referenceCode ?? 'RECEIVED',
+      });
+    } catch {
+      setErrors({
+        form: `Network error sending your inquiry. Please try again or email ${COMPANY_INFO.email}.`,
+      });
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   function handleReset() {
-    setSanitizedSubmission(null);
+    setSubmittedState(null);
     setErrors({});
     setMessage('');
     setHoneypot('');
@@ -259,50 +305,51 @@ export function ContactPage() {
                 Tell us about your requirements and our team will get back to you promptly.
               </p>
 
-              {sanitizedSubmission ? (
+              {submittedState ? (
                 <div className="py-8">
                   <div className="text-center">
                     <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#EBF4FD] text-[#0062C3]">
                       <CheckCircle2 className="h-6 w-6" />
                     </span>
-                    <h3 className="mt-4 text-2xl font-bold text-slate-950">
-                      Inquiry Ready to Send
+                    <p className="mt-4 font-mono text-xs font-semibold uppercase tracking-wider text-[#0062C3]">
+                      Reference · {submittedState.referenceCode}
+                    </p>
+                    <h3 className="mt-1 text-2xl font-bold text-slate-950">
+                      Inquiry Received
                     </h3>
                     <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#4C4C4A]">
-                      Your message has been validated. Click below to open your email app with all
-                      details pre-filled for{' '}
-                      <span className="font-semibold text-slate-900">{COMPANY_INFO.email}</span>.
+                      Thank you, <span className="font-semibold text-slate-900">{submittedState.data.name}</span>.
+                      Your inquiry has been logged for our team, and we will respond within one
+                      business day.
                     </p>
                   </div>
 
                   <div className="mt-6 rounded-xl border border-[#D6E6F7] bg-[#F6F9FD] p-4 text-left text-xs text-[#4C4C4A]">
                     <p>
-                      <strong className="text-slate-900">Name:</strong> {sanitizedSubmission.name}
-                    </p>
-                    <p className="mt-1">
                       <strong className="text-slate-900">Service:</strong>{' '}
-                      {sanitizedSubmission.projectType} ({sanitizedSubmission.stage})
+                      {submittedState.data.projectType} ({submittedState.data.stage})
                     </p>
                     <p className="mt-1">
-                      <strong className="text-slate-900">Email:</strong> {sanitizedSubmission.email}
+                      <strong className="text-slate-900">Reply Email:</strong>{' '}
+                      {submittedState.data.email}
                     </p>
                   </div>
 
                   <div className="mt-6 flex flex-wrap justify-center gap-3">
-                    <a
-                      href={buildSafeMailtoUrl(COMPANY_INFO.email, sanitizedSubmission)}
-                      className="inline-flex items-center gap-2 rounded-lg bg-[#0062C3] px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-[#0A3C6D]"
-                    >
-                      <Mail className="h-4 w-4 text-sky-200" />
-                      Open Email App &amp; Send
-                    </a>
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-[#4C4C4A] hover:bg-[#F6F9FD]"
+                      className="rounded-lg bg-[#0062C3] px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-[#0A3C6D]"
                     >
-                      Edit or Send Another
+                      Submit Another Inquiry
                     </button>
+                    <a
+                      href={buildSafeMailtoUrl(COMPANY_INFO.email, submittedState.data)}
+                      className="inline-flex items-center gap-2 rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-[#4C4C4A] hover:bg-[#F6F9FD]"
+                    >
+                      <Mail className="h-4 w-4 text-[#0062C3]" />
+                      Also Send via Email App
+                    </a>
                   </div>
                 </div>
               ) : (
@@ -475,10 +522,20 @@ export function ContactPage() {
 
                   <button
                     type="submit"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#0062C3] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#0A3C6D] sm:w-auto"
+                    disabled={submitting}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#0062C3] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#0A3C6D] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                   >
-                    <Send className="h-4 w-4 text-sky-200" />
-                    Send Inquiry
+                    {submitting ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin text-sky-200" />
+                        Sending Inquiry...
+                      </>
+                    ) : (
+                      <>
+                        <Send className="h-4 w-4 text-sky-200" />
+                        Send Inquiry
+                      </>
+                    )}
                   </button>
                 </form>
               )}

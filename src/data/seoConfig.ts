@@ -116,6 +116,14 @@ const ROUTE_SEO_MAP: Record<string, RouteSeoMeta> = {
     robots: 'index, follow',
     breadcrumbName: 'Contact Us',
   },
+  '/admin': {
+    path: '/admin',
+    canonicalPath: '/admin',
+    title: 'Admin Inquiry Inbox | Thozho Technologies',
+    description: 'Private admin portal for managing website inquiries.',
+    robots: 'noindex, nofollow',
+    breadcrumbName: 'Admin',
+  },
 };
 
 export const NOT_FOUND_SEO: RouteSeoMeta = {

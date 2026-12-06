@@ -20,6 +20,12 @@ export default defineConfig({
   },
   server: {
     headers: DEV_SECURITY_HEADERS,
+    proxy: {
+      '/api': {
+        target: 'http://127.0.0.1:4000',
+        changeOrigin: false,
+      },
+    },
   },
   preview: {
     headers: DEV_SECURITY_HEADERS,

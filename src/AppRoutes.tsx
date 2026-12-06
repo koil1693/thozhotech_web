@@ -7,6 +7,7 @@ import { SolutionsPage } from './pages/SolutionsPage';
 import { IndustriesPage } from './pages/IndustriesPage';
 import { EngineeringPage } from './pages/EngineeringPage';
 import { AboutPage } from './pages/AboutPage';
+import { AdminPage } from './pages/AdminPage';
 import { ContactPage } from './pages/ContactPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
@@ -25,6 +26,7 @@ export function AppRoutes() {
           <Route path="/approach" element={<Navigate to="/engineering" replace />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/admin" element={<AdminPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Layout>

@@ -109,8 +109,24 @@ async function run() {
     }
   }
 
+  // Write a clean CSR-only shell for /admin (empty #root, noindex, no homepage flash)
+  let adminShell = template;
+  adminShell = replaceTag(
+    adminShell,
+    /<title>[\s\S]*?<\/title>/,
+    '<title>Admin Inbox | Thozho Technologies</title>'
+  );
+  adminShell = replaceTag(
+    adminShell,
+    /<meta\s+name="robots"[\s\S]*?\/>/,
+    '<meta name="robots" content="noindex, nofollow" />'
+  );
+  const adminDir = path.join(DIST_DIR, 'admin');
+  fs.mkdirSync(adminDir, { recursive: true });
+  fs.writeFileSync(path.join(adminDir, 'index.html'), adminShell, 'utf8');
+
   fs.rmSync(SSR_DIR, { recursive: true, force: true });
-  console.log(`Prerendered ${targets.length} routes into dist/`);
+  console.log(`Prerendered ${targets.length} routes + /admin shell into dist/`);
 }
 
 run().catch((err) => {
