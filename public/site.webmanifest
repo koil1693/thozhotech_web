@@ -1,11 +1,11 @@
 {
-  "name": "THOZHO Technologies",
+  "name": "THOZHO Technology",
   "short_name": "THOZHO",
-  "description": "THOZHO Technologies — Your Digital Companion",
+  "description": "THOZHO Technology — Your Digital Companion",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#004a8f",
+  "theme_color": "#0062c3",
   "icons": [
     {
       "src": "/favicon-192x192.png",

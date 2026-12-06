@@ -109,6 +109,23 @@ test('build output and source satisfy static security hygiene checks', () => {
   const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
   assert.equal(indexHtml.includes('fonts.googleapis.com'), false, 'no external Google Fonts CDN');
   assert.equal(indexHtml.includes('strict-origin-when-cross-origin'), true);
+  assert.equal(indexHtml.includes('rel="canonical" href="https://thozho.tech/"'), true);
+  assert.equal(indexHtml.includes('application/ld+json'), true);
+
+  assert.equal(fs.existsSync(path.join(distDir, 'sitemap.xml')), true, 'sitemap.xml must exist');
+  assert.equal(fs.existsSync(path.join(distDir, 'og-image.png')), true, 'og-image.png must exist');
+  assert.equal(fs.existsSync(path.join(distDir, '404.html')), true, '404.html must exist');
+
+  const solutionsHtml = fs.readFileSync(path.join(distDir, 'solutions', 'index.html'), 'utf8');
+  assert.equal(
+    solutionsHtml.includes('rel="canonical" href="https://thozho.tech/solutions"'),
+    true,
+    'solutions page must have canonical link'
+  );
+  assert.equal(solutionsHtml.includes('FAQPage'), true, 'solutions page must have FAQPage JSON-LD');
+
+  const notFoundHtml = fs.readFileSync(path.join(distDir, '404.html'), 'utf8');
+  assert.equal(notFoundHtml.includes('noindex, nofollow'), true, '404 page must be noindex');
 
   const srcFiles = fs
     .readdirSync(path.join(ROOT, 'src'), { recursive: true })

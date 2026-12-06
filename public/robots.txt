@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://thozho.tech/sitemap.xml

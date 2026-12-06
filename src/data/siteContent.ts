@@ -2,6 +2,7 @@ export interface ServiceCategory {
   id: string;
   number: string;
   title: string;
+  shortTitle: string;
   summary: string;
   items: string[];
   icon:
@@ -33,6 +34,11 @@ export interface PhilosophyItem {
   description: string;
 }
 
+export interface WhyChooseCard {
+  title: string;
+  description: string;
+}
+
 export interface IndustryItem {
   id: string;
   name: string;
@@ -51,9 +57,9 @@ export const COMPANY_INFO = {
   name: 'Thozho Technologies',
   brandTagline: 'Your Digital Companion',
   domain: 'thozho.tech',
-  tagline: 'Your Digital Companion for Meaningful Digital Transformation.',
+  tagline: 'Software That Feels Like a Partner, Not a Puzzle.',
   subTagline:
-    'At Thozho Technologies, we believe technology should not be complicated—it should be a trusted companion that helps people, organizations, and businesses grow with confidence.',
+    'Named after the Tamil word for friend, Thozho Technologies designs web, mobile, cloud, and enterprise systems that simplify daily work—for schools, growing businesses, and public institutions.',
   email: 'thozhotech@gmail.com',
   phone: '', // Optional: add phone/WhatsApp number when ready
   addressLines: [
@@ -62,7 +68,8 @@ export const COMPANY_INFO = {
     'Singamparai, Mukkudal – 627601',
     'Tirunelveli District, Tamil Nadu, India',
   ],
-  location: '48-Pathinathar Street, Singamparai, Mukkudal – 627601, Tirunelveli District, Tamil Nadu, India',
+  location:
+    '48-Pathinathar Street, Singamparai, Mukkudal – 627601, Tirunelveli District, Tamil Nadu, India',
   mapEmbedUrl:
     'https://maps.google.com/maps?q=48%20Pathinathar%20Street%2C%20Singamparai%2C%20Mukkudal%20627601%2C%20Tirunelveli%2C%20Tamil%20Nadu%2C%20India&t=&z=15&ie=UTF8&iwloc=&output=embed',
   mapExternalUrl:
@@ -71,7 +78,6 @@ export const COMPANY_INFO = {
 };
 
 export const TAWK_CONFIG = {
-  // Set VITE_TAWK_PROPERTY_ID and VITE_TAWK_WIDGET_ID in environment or update these when ready
   propertyId: import.meta.env.VITE_TAWK_PROPERTY_ID ?? '',
   widgetId: import.meta.env.VITE_TAWK_WIDGET_ID ?? '',
   portalUrl: 'https://www.tawk.to/',
@@ -79,41 +85,48 @@ export const TAWK_CONFIG = {
 
 export const ABOUT_CONTENT = {
   introParagraphs: [
-    'At Thozho Technologies, we believe technology should not be complicated—it should be a trusted companion that helps people, organizations, and businesses grow with confidence.',
-    'The word "Thozho" is inspired by the Tamil word for friend or companion, reflecting our core philosophy: building technology that works alongside people, not above them. We are committed to creating innovative, reliable, and user-centric digital solutions that simplify processes, improve productivity, and drive meaningful transformation.',
-    'Whether it is a startup seeking digital presence, an educational institution requiring automation, a business aiming for operational efficiency, or a government organization looking for digital governance solutions, Thozho Technologies stands as a dependable partner throughout the journey.',
-    'We combine technology, creativity, strategy, and human understanding to deliver solutions that are not only technically sound but also practical, scalable, and future-ready.',
+    'Most software feels built for machines, leaving teams stuck with complicated screens and manual workarounds. Inspired by the Tamil word for friend and companion, Thozho Technologies builds technology that works beside your team—not above them.',
+    'From a startup launching its first platform to a college automating admissions, a business unifying operations, or a public institution modernizing records, we stay with you from first sketch to everyday scale.',
+    'By pairing practical engineering with clear design and real-world understanding, we deliver systems that are straightforward to use today and ready to grow tomorrow.',
   ],
   vision:
-    'To become a globally trusted technology partner that empowers individuals, institutions, businesses, and communities through innovative and human-centered digital solutions.',
+    'To be the technology partner organizations trust for clear, human-centered digital systems.',
   mission: [
-    'To develop technology solutions that solve real-world challenges.',
-    'To bridge the gap between people and technology through user-friendly innovations.',
-    'To enable digital transformation for organizations of all sizes.',
-    'To deliver reliable, secure, and scalable solutions with excellence.',
-    'To foster long-term relationships built on trust, integrity, and collaboration.',
-    'To contribute to social and economic development through responsible technology.',
+    {
+      title: 'Solve Real Problems',
+      description: 'Build practical tools that remove daily friction—not features nobody uses.',
+    },
+    {
+      title: 'Design for Everyone',
+      description:
+        'Turn complex workflows into clean web and mobile experiences anyone can adopt.',
+    },
+    {
+      title: 'Stay for the Long Run',
+      description:
+        'Deliver secure, dependable systems backed by honest support and lasting partnerships.',
+    },
   ],
   philosophy: [
     {
-      title: 'Technology with a Human Touch',
+      title: 'People First, Code Second',
       description:
-        'Technology is most powerful when it understands people. Every solution we build begins with understanding the needs, challenges, and aspirations of our clients.',
+        'Every system starts by listening to the people who will use it every day.',
     },
     {
-      title: 'Innovation with Purpose',
+      title: 'Purpose Over Hype',
       description:
-        'We do not innovate for the sake of innovation. We create meaningful solutions that deliver measurable outcomes and lasting value.',
+        'We choose proven, practical technology that delivers measurable results—never trends for show.',
     },
     {
-      title: 'Partnership Beyond Projects',
+      title: 'Partners, Not Vendors',
       description:
-        'We view every client relationship as a long-term partnership. Our success is measured by the success of our clients.',
+        'Launch day is day one. We measure our success by how smoothly your organization runs months and years later.',
     },
   ] satisfies PhilosophyItem[],
   promise: [
-    "At Thozho Technologies, we don't merely develop software—we build relationships, create opportunities, and empower transformation.",
-    'We aspire to be more than a technology company. We strive to become a trusted companion in your digital journey, helping you navigate challenges, embrace innovation, and achieve sustainable growth.',
+    "We don't just deliver software and disappear.",
+    'At Thozho Technologies, we build tools your team trusts, backed by people who care—standing beside you as a true digital companion at every stage of growth.',
   ],
 };
 
@@ -122,7 +135,9 @@ export const SERVICES_LIST: ServiceCategory[] = [
     id: 'software-development',
     number: '01',
     title: 'Software Development',
-    summary: 'Custom-built software solutions designed to meet unique business requirements.',
+    shortTitle: 'Custom Software & Enterprise Systems',
+    summary:
+      'Tailored ERP, CRM, MIS, and workflow automation built around how your team actually operates.',
     items: [
       'Enterprise Applications',
       'Management Information Systems (MIS)',
@@ -137,7 +152,9 @@ export const SERVICES_LIST: ServiceCategory[] = [
     id: 'web-development',
     number: '02',
     title: 'Web Development',
-    summary: 'Modern, responsive, and scalable web solutions.',
+    shortTitle: 'Websites & Web Platforms',
+    summary:
+      'Fast, responsive corporate sites, institutional portals, e-commerce stores, and custom web apps.',
     items: [
       'Corporate Websites',
       'E-Commerce Platforms',
@@ -152,7 +169,9 @@ export const SERVICES_LIST: ServiceCategory[] = [
     id: 'mobile-development',
     number: '03',
     title: 'Mobile Application Development',
-    summary: 'Powerful mobile experiences for Android and iOS.',
+    shortTitle: 'Android & iOS Mobile Apps',
+    summary:
+      'Reliable native and cross-platform apps built for customers, students, and field teams.',
     items: [
       'Native Applications',
       'Cross-Platform Applications',
@@ -166,7 +185,9 @@ export const SERVICES_LIST: ServiceCategory[] = [
     id: 'edtech-solutions',
     number: '04',
     title: 'Educational Technology Solutions',
-    summary: 'Specialized solutions for schools, colleges, universities, and training institutions.',
+    shortTitle: 'Education & Campus Platforms',
+    summary:
+      'Admissions, LMS, student records, online exams, and academic administration in one connected system.',
     items: [
       'Learning Management Systems',
       'Student Information Systems',
@@ -181,7 +202,9 @@ export const SERVICES_LIST: ServiceCategory[] = [
     id: 'digital-transformation',
     number: '05',
     title: 'Digital Transformation Consulting',
-    summary: 'Helping organizations transition into the digital era.',
+    shortTitle: 'Digital Modernization',
+    summary:
+      'Practical roadmaps to replace spreadsheets and paperwork with streamlined digital workflows.',
     items: [
       'Digital Readiness Assessment',
       'Process Reengineering',
@@ -195,7 +218,9 @@ export const SERVICES_LIST: ServiceCategory[] = [
     id: 'cloud-infrastructure',
     number: '06',
     title: 'Cloud & Infrastructure Services',
-    summary: 'Secure, scalable, and reliable technology infrastructure.',
+    shortTitle: 'Cloud Hosting & Continuity',
+    summary:
+      'Resilient hosting, automated backups, migrations, and disaster recovery you can count on.',
     items: [
       'Cloud Migration',
       'Cloud Hosting',
@@ -209,7 +234,9 @@ export const SERVICES_LIST: ServiceCategory[] = [
     id: 'data-analytics',
     number: '07',
     title: 'Data Analytics & Intelligence',
-    summary: 'Transforming data into actionable insights.',
+    shortTitle: 'Dashboards & Reporting',
+    summary:
+      'Live BI dashboards, clear visual reports, and performance tracking that turn raw records into decisions.',
     items: [
       'Business Intelligence Dashboards',
       'Data Visualization',
@@ -223,7 +250,9 @@ export const SERVICES_LIST: ServiceCategory[] = [
     id: 'cybersecurity',
     number: '08',
     title: 'Cybersecurity Solutions',
-    summary: 'Protecting digital assets and ensuring business continuity.',
+    shortTitle: 'Security & Data Protection',
+    summary:
+      'Security audits, role-based access control, and vulnerability hardening to keep critical data safe.',
     items: [
       'Security Audits',
       'Vulnerability Assessments',
@@ -237,7 +266,9 @@ export const SERVICES_LIST: ServiceCategory[] = [
     id: 'ui-ux-design',
     number: '09',
     title: 'UI/UX Design',
-    summary: 'Designing intuitive and engaging digital experiences.',
+    shortTitle: 'Product & Interface Design',
+    summary:
+      'Research-led wireframes, accessible interfaces, and clean design systems users pick up effortlessly.',
     items: [
       'User Experience Research',
       'User Interface Design',
@@ -251,7 +282,9 @@ export const SERVICES_LIST: ServiceCategory[] = [
     id: 'branding-digital-presence',
     number: '10',
     title: 'Branding & Digital Presence',
-    summary: 'Helping organizations establish a strong digital identity.',
+    shortTitle: 'Brand & Digital Presence',
+    summary:
+      'Cohesive visual identity, web branding, and content strategy that help your organization stand out.',
     items: [
       'Brand Strategy',
       'Website Branding',
@@ -263,75 +296,94 @@ export const SERVICES_LIST: ServiceCategory[] = [
   },
 ];
 
+// Featured 6 service highlights for a balanced 3x2 homepage grid
+export const HOME_SERVICE_HIGHLIGHTS = SERVICES_LIST.slice(0, 6);
+
 export const STRATEGIC_APPROACH: StrategicStep[] = [
   {
     step: '01',
     title: 'Discover',
-    description: 'We begin by understanding your organization, goals, challenges, and opportunities.',
+    description: 'We listen first—mapping your workflows, bottlenecks, and goals.',
   },
   {
     step: '02',
     title: 'Design',
-    description: 'We create practical and innovative solution frameworks tailored to your needs.',
+    description: 'We sketch clear interfaces and practical architecture before writing code.',
   },
   {
     step: '03',
     title: 'Develop',
-    description: 'Our team transforms ideas into robust digital products using modern technologies.',
+    description: 'We build modular, secure software with clean code and regular check-ins.',
   },
   {
     step: '04',
     title: 'Deploy',
-    description: 'We ensure seamless implementation with minimal disruption.',
+    description: 'We launch smoothly with minimal disruption to your daily work.',
   },
   {
     step: '05',
     title: 'Support',
-    description: 'We provide continuous maintenance, upgrades, and technical assistance.',
+    description: 'We stay close with updates, monitoring, and fast human support.',
   },
   {
     step: '06',
     title: 'Scale',
-    description: 'We help clients grow by adapting solutions to evolving business requirements.',
+    description: 'As your users and needs grow, your platform evolves right alongside you.',
   },
 ];
 
 export const CORE_VALUES: CoreValue[] = [
   {
     title: 'Trust',
-    description: 'Building relationships through honesty, transparency, and accountability.',
+    description: 'Open communication, honest timelines, and full accountability.',
   },
   {
-    title: 'Innovation',
-    description: 'Continuously exploring new possibilities and emerging technologies.',
+    title: 'Clarity',
+    description: 'Simple interfaces and clean systems without unnecessary complexity.',
   },
   {
-    title: 'Excellence',
-    description: 'Delivering quality solutions that exceed expectations.',
+    title: 'Craft',
+    description: 'Thoughtful engineering that holds up under everyday real-world use.',
   },
   {
     title: 'Collaboration',
-    description: 'Working together with clients as partners in success.',
+    description: 'Working beside your team as a true partner from day one.',
   },
   {
     title: 'Integrity',
-    description: 'Doing what is right, even when no one is watching.',
+    description: 'Protecting your data, budget, and long-term interests without shortcuts.',
   },
   {
-    title: 'Sustainability',
-    description: 'Creating solutions that remain relevant and valuable over time.',
+    title: 'Longevity',
+    description: 'Maintainable foundations built to serve your organization for years.',
   },
 ];
 
-export const WHY_CHOOSE_US: string[] = [
-  'Human-Centered Approach',
-  'Innovative & Future-Ready Solutions',
-  'Domain Expertise Across Industries',
-  'Quality-Driven Development',
-  'Reliable Support & Maintenance',
-  'Scalable and Secure Technologies',
-  'Affordable and Value-Focused Services',
-  'Long-Term Technology Partnership',
+export const WHY_CHOOSE_CARDS: WhyChooseCard[] = [
+  {
+    title: 'Built Around Your Users',
+    description: 'Interfaces designed for real-world clarity, not technical manuals.',
+  },
+  {
+    title: 'Honest, Transparent Process',
+    description: 'Clear milestones, straightforward scope, and zero guesswork.',
+  },
+  {
+    title: 'Security & Reliability Baked In',
+    description: 'Access controls, backups, and security checks handled from day one.',
+  },
+  {
+    title: 'Cross-Industry Experience',
+    description: 'Proven across education, SMEs, institutions, retail, and governance.',
+  },
+  {
+    title: 'Practical, High-Value Delivery',
+    description: 'Sensible scope and maintainable architecture built for real budgets.',
+  },
+  {
+    title: 'Long-Term Companionship',
+    description: 'Dedicated maintenance, upgrades, and support long after launch.',
+  },
 ];
 
 export const INDUSTRIES_LIST: IndustryItem[] = [
@@ -339,31 +391,31 @@ export const INDUSTRIES_LIST: IndustryItem[] = [
     id: 'education',
     name: 'Education',
     summary:
-      'Schools, colleges, universities, and training institutions adopting LMS, admissions, SIS, and online examination systems.',
+      'Schools, colleges, universities, and training centers adopting admissions, LMS, student records, and online exams.',
   },
   {
     id: 'government',
     name: 'Government & Public Sector',
     summary:
-      'Digital governance portals, transparent citizen service workflows, and accountable record-keeping systems.',
+      'Digital governance portals, transparent citizen workflows, and accountable record-keeping systems.',
   },
   {
     id: 'healthcare',
     name: 'Healthcare',
     summary:
-      'Patient-centric administration, appointment workflows, secure data protection, and operational dashboards.',
+      'Clinic administration, appointment workflows, secure patient records, and operational reporting.',
   },
   {
     id: 'sme',
     name: 'Small & Medium Enterprises',
     summary:
-      'Practical ERP, CRM, billing, inventory, and workflow automation built to help growing businesses scale efficiently.',
+      'Practical ERP, CRM, billing, inventory, and workflow automation built to help growing businesses run smoothly.',
   },
   {
     id: 'non-profit',
     name: 'Non-Profit Organizations',
     summary:
-      'Donor, member, and program management portals designed for transparency, outreach, and resource efficiency.',
+      'Donor, member, and program portals designed for transparency, outreach, and resource efficiency.',
   },
   {
     id: 'religious-social',
@@ -375,19 +427,19 @@ export const INDUSTRIES_LIST: IndustryItem[] = [
     id: 'corporate',
     name: 'Corporate Enterprises',
     summary:
-      'Enterprise MIS, cross-department automation, BI analytics, cloud hosting, and cybersecurity governance.',
+      'Enterprise MIS, cross-team automation, BI dashboards, cloud hosting, and security governance.',
   },
   {
     id: 'retail-ecommerce',
     name: 'Retail & E-Commerce',
     summary:
-      'Modern storefronts, mobile shopping apps, order management, and real-time analytics dashboards.',
+      'Responsive storefronts, mobile shopping apps, order tracking, and real-time sales dashboards.',
   },
   {
     id: 'professional-services',
     name: 'Professional Services',
     summary:
-      'Client portals, scheduling, billing automation, document workflows, and digital brand presence.',
+      'Client portals, scheduling, billing automation, document workflows, and strong digital brand presence.',
   },
 ];
 
